@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Bancarella di M.E.M. and COMPANY</title>
+  <link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+  <header>
+    <img src="logo.jpg" alt="La Bancarella di M.E.M. and COMPANY" class="logo-header">
+  </header>
+
+  <div class="slogan">M.E.M Company, più che una sigla, la scelta migliore</div>
+
+  <nav>
+    <div class="menu">
+      <button type="button" onclick="apri('home')">HOME</button>
+      <div class="drop">
+        <button type="button">PRODOTTI ▾</button>
+        <div class="drop-box">
+          <button type="button" onclick="apri('legno')">🪵 Legno</button>
+          <button type="button" onclick="apri('stampa3d')">🖨️ Stampe 3D</button>
+        </div>
+      </div>
+      <button type="button" onclick="apri('carrello')">CARRELLO <span id="badge-carrello" class="badge-cart">0</span></button>
+    </div>
+
+    <button type="button" class="acc" onclick="apri('account')" title="Account">
+      <img id="nav-foto" class="nav-avatar" style="display:none;" alt="Avatar">
+      <span id="nav-icona-default">👤</span>
+      <span id="pallino" class="online"></span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- PAGINA HOME -->
+    <div id="home" class="pag">
+      <div class="box">
+        <h2>Chi Siamo</h2>
+        <p><strong>La Bancarella di M.E.M. and COMPANY</strong> nasce dalla passione per le cose buone, genuine e fatte come una volta. Uniamo il calore della lavorazione del legno alla precisione delle moderne stampe 3D per realizzare oggetti unici, utili e personalizzati.</p>
+        <p>Crediamo nel contatto umano, nella cura dei dettagli e nella qualità dei materiali: dietro ogni creazione c'è il nostro impegno per portarvi articoli originali direttamente in piazza al giusto prezzo.</p>
+      </div>
+    </div>
+
+    <!-- PAGINA CREAZIONI IN LEGNO -->
+    <div id="legno" class="pag" style="display:none;">
+      <h2>🪵 Creazioni in Legno</h2>
+
+      <div class="item">
+        <img src="alberello-legno.jpg" alt="Alberello di Natale in legno">
+        <div class="info">
+          <span>Alberello di Natale</span>
+          <span class="prezzo">8,00 €</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <img src="portachiavi.jpg" alt="Portachiavi in legno">
+        <div class="info">
+          <span>Portachiavi in legno</span>
+          <span class="prezzo">3,00 €</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGINA STAMPE 3D -->
+    <div id="stampa3d" class="pag" style="display:none;">
+      <h2>🖨️ Stampe 3D</h2>
+
+      <div class="item">
+        <img src="alberello verde.jpg" alt="Alberello verde">
+        <div class="info">
+          <span>Alberello verde</span>
+          <span class="prezzo">3,00 €</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <img src="alberello bianco.jpg" alt="Alberello bianco">
+        <div class="info">
+          <span>Alberello bianco</span>
+          <span class="prezzo">3,00 €</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <img src="alberello beige molle.jpg" alt="Alberello beige curvo">
+        <div class="info">
+          <span>Alberello beige curvo</span>
+          <span class="prezzo">3,00 €</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <img src="alberello bianco molle.jpg" alt="Alberello bianco curvo">
+        <div class="info">
+          <span>Alberello bianco curvo</span>
+          <span class="prezzo">3,00 €</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <img src="stellina verde.jpg" alt="Stellina verde">
+        <div class="info">
+          <span>Stellina verde</span>
+          <span class="prezzo">1,00 €</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <img src="albero beige stella.jpg" alt="Albero beige con stella">
+        <div class="info">
+          <span>Albero beige con stella</span>
+          <span class="prezzo">3,00 €</span>
+        </div>
+      </div>
+
+      <div class="item">
+        <img src="albero+pallina.jpg" alt="Albero beige per pallina">
+        <div class="info">
+          <span>Albero beige per pallina</span>
+          <span class="prezzo">4,00 €</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGINA CARRELLO / PRENOTAZIONI -->
+    <div id="carrello" class="pag" style="display:none;">
+      <div class="box">
+        <h2>🛒 Il Tuo Carrello</h2>
+        <p>Aggiungi i prodotti dalle sezioni <strong>Legno</strong> o <strong>Stampe 3D</strong>, poi copia la lista o inviacela su WhatsApp <strong>entro le 20:00 del giorno prima!</strong></p>
+
+        <!-- LISTA PRODOTTI NEL CARRELLO -->
+        <div id="contenuto-carrello" class="cart-container"></div>
+
+        <hr style="border: 0; border-top: 2px dashed #eab308; margin: 22px 0;">
+
+        <!-- SE NON LOGGATO -->
+        <div id="no-log">
+          <div class="avviso">🔒 Per copiare l'ordine o scrivere su WhatsApp devi prima effettuare l'accesso o registrarti.</div>
+          <button type="button" class="btn" onclick="apri('account')">Vai all'Accesso</button>
+        </div>
+
+        <!-- SE LOGGATO -->
+        <div id="si-log" style="display:none;">
+          <p style="color:#15803d; font-weight:bold;">✅ Accesso verificato come <span id="nick-ok"></span> (<span id="mail-ok"></span>)</p>
+
+          <div class="azioni-carrello">
+            <button type="button" id="btn-copia" class="btn btn-copia" onclick="copiaCarrello()">📋 Copia Carrello</button>
+            <a id="wa-link" class="wa" href="https://wa.me" target="_blank">💬 Ordina su WhatsApp</a>
+          </div>
+          <p id="msg-copiato" class="copiato-ok" style="display:none;">✅ Lista copiata negli appunti! Ora puoi incollarla nella chat WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGINA ACCOUNT -->
+    <div id="account" class="pag" style="display:none;">
+      <div class="box">
+        <h2>👤 Il Tuo Account</h2>
+
+        <!-- 1. MODULO REGISTRAZIONE -->
+        <div id="form-reg">
+          <p>Crea il tuo account per sbloccare le prenotazioni su WhatsApp.</p>
+          <input type="text" id="nick" placeholder="Il tuo Nickname">
+          <input type="text" id="email" placeholder="La tua Email">
+          <input type="text" id="email2" placeholder="Conferma Email">
+          <input type="password" id="pass" placeholder="Password (min. 4 caratteri)">
+          <p id="err" class="errore" style="display:none;"></p>
+          <button type="button" class="btn" onclick="inviaCodice()">Registrati</button>
+          <p style="font-size:13px; margin-top:12px;">Hai già un account? <a href="#" onclick="mostraSoloLogin(); return false;" style="color:#9a3412; font-weight:bold;">Accedi qui</a></p>
+        </div>
+
+        <!-- 2. SCHERMATA INSERIMENTO CODICE -->
+        <div id="step-codice" style="display:none;">
+          <p>Inserisci il codice di 6 cifre inviato a <strong id="mail-dest"></strong>:</p>
+          <input type="text" id="codice-input" placeholder="Digita qui le 6 cifre">
+          <p id="err-cod" class="errore" style="display:none;">Codice non corretto, riprova.</p>
+          <button type="button" class="btn" onclick="verificaCodice()">Conferma Codice</button>
+          <button type="button" class="btn" style="background:#e5e7eb;" onclick="tornaIndietro()">Indietro</button>
+        </div>
+
+        <!-- 3. MODULO LOGIN RAPIDO -->
+        <div id="form-login-solo" style="display:none;">
+          <p>Bentornato! Inserisci <strong>Email</strong> e <strong>Password</strong> per accedere.</p>
+          <input type="text" id="login-email" placeholder="La tua Email">
+          <input type="password" id="login-pass" placeholder="La tua Password">
+          <p id="err-login" class="errore" style="display:none;"></p>
+          <button type="button" class="btn" onclick="accediSubito()">Accedi</button>
+          <p style="font-size:13px; margin-top:12px;">Vuoi creare un nuovo account? <a href="#" onclick="mostraSoloReg(); return false;" style="color:#9a3412; font-weight:bold;">Registrati</a></p>
+        </div>
+
+        <!-- 4. PROFILO UTENTE LOGGATO -->
+        <div id="profilo" style="display:none;">
+          <div class="avatar-box">
+            <img id="profilo-foto" class="profilo-avatar" src="https://placehold.co" alt="Foto Profilo">
+            <br>
+            <label for="upload-foto" class="btn-foto">📷 Cambia Foto</label>
+            <input type="file" id="upload-foto" accept="image/*" style="display:none;" onchange="cambiaFoto(event)">
+          </div>
+          <p style="font-size:18px;">Benvenuto, <strong id="user-txt" style="color:#9a3412;"></strong>!</p>
+          <p style="font-size:14px; color:#57534e;" id="user-mail"></p>
+          <button type="button" class="btn" onclick="apri('carrello')">Vai al Carrello</button>
+          <br>
+          <button type="button" class="btn esci" onclick="logout()">Esci dall'account</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FINESTRA ZOOM IMMAGINI (LIGHTBOX) -->
+  <div id="lightbox" onclick="chiudiZoom()">
+    <span class="chiudi-zoom">&times;</span>
+    <img id="img-zoom" src="" alt="Anteprima ingrandita">
+    <p id="didascalia-zoom"></p>
+  </div>
+
+  <!-- NOTIFICA AGGIUNTA AL CARRELLO -->
+  <div id="toast-carrello"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
